@@ -18,7 +18,7 @@ import com.stephenmorris.recorder.session.PatternSession
 import com.stephenmorris.recorder.settings.SettingsScreen
 import com.stephenmorris.recorder.sound.SoundScreen
 import com.stephenmorris.recorder.ui.RecorderIcons
-import com.stephenmorris.recorder.ui.RenameScreen
+import com.stephenmorris.recorder.ui.renameText
 import java.util.UUID
 import com.thelightphone.sdk.LightScreen
 import com.thelightphone.sdk.SealedLightActivity
@@ -68,7 +68,7 @@ class PatternScreen(sealedActivity: SealedLightActivity, private val id: UUID) :
             LightTopBar(
                 leftButton = LightBarButton.LightIcon(LightIcons.BACK, onClick = { goBack() }, contentDescription = "Back"),
                 center = LightTopBarCenter.Text(pattern.name, onClick = {
-                    navigateTo({ RenameScreen(it, session.pattern.value.name) }) { typed -> typed?.let(session::rename) }
+                    renameText(session.pattern.value.name) { session.rename(it) }
                 }),
                 rightButton = LightBarButton.LightIcon(LightIcons.LIST, onClick = {
                     navigateTo({ PatternActionsScreen(it, session) }) { exit -> exit?.let { goBack(it) } }

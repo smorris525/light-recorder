@@ -47,6 +47,7 @@ import com.thelightphone.sdk.LightScreen
 import com.thelightphone.sdk.SealedLightActivity
 import com.thelightphone.sdk.SealedLightContext
 import com.thelightphone.sdk.rememberKeyboardOptions
+import com.thelightphone.sdk.ui.LightBarButton
 import com.thelightphone.sdk.ui.LightBottomBar
 import com.thelightphone.sdk.ui.LightThemeTokens
 import com.thelightphone.sdk.ui.LightTopBar
@@ -81,9 +82,9 @@ class NotesEditorViewModel(context: SealedLightContext, notes: String) : Recorde
 }
 
 /**
- * The notes editor (spec §12): a close copy of `LightTextInputEditor`'s layout, multi-line, with only the text
- * scrolling, so the cursor stays in view. The SDK's editor clips long text, which is why this is a copy. There's no
- * DONE: back saves.
+ * The notes editor (spec §12), for when LightOS has no system keyboard: a close copy of `LightTextInputEditor`'s
+ * layout, multi-line, with only the text scrolling, so the cursor stays in view. The SDK's editor clips long text, which
+ * is why this is a copy. DONE and back both save.
  */
 class NotesEditorScreen(sealedActivity: SealedLightActivity, private val notes: String) :
     LightScreen<Unit, NotesEditorViewModel>(sealedActivity) {
@@ -190,7 +191,7 @@ class NotesEditorScreen(sealedActivity: SealedLightActivity, private val notes: 
             LightEmbeddedLp3Keyboard(
                 viewModel = keyboard,
                 additionalBottomHeight = 5f.gridUnitsAsDp(),
-                bottomBar = { LightBottomBar(items = emptyList()) },
+                bottomBar = { LightBottomBar(items = listOf(LightBarButton.Text(text = "DONE", onClick = { goBack() }))) },
             )
         }
     }

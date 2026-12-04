@@ -35,7 +35,7 @@ import com.stephenmorris.recorder.core.Sound
 import com.stephenmorris.recorder.pattern.BarDots
 import com.stephenmorris.recorder.pattern.PatternActionsScreen
 import com.stephenmorris.recorder.pattern.PatternExit
-import com.stephenmorris.recorder.ui.RenameScreen
+import com.stephenmorris.recorder.ui.renameText
 import com.stephenmorris.recorder.session.PatternSession
 import com.stephenmorris.recorder.settings.SettingsScreen
 import com.stephenmorris.recorder.ui.RecorderIcons
@@ -111,7 +111,7 @@ class PadsScreen(sealedActivity: SealedLightActivity, private val session: Patte
                 contentDescription = "Back",
             ),
             center = LightTopBarCenter.Text(pattern.name, onClick = {
-                navigateTo({ RenameScreen(it, session.pattern.value.name) }) { typed -> typed?.let(session::rename) }
+                renameText(session.pattern.value.name) { session.rename(it) }
             }),
             rightButton = LightBarButton.LightIcon(LightIcons.LIST, onClick = {
                 navigateTo({ PatternActionsScreen(it, session) }) { exit -> exit?.let { goBack(it) } }

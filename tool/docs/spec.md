@@ -15,7 +15,7 @@ lowercase, as in Drums.
 
 - **Device:** Light Phone III only. One portrait screen, 1080 × 1240 px (about 360 × 413 dp). No other layouts.
 - **Look:** Light's own building blocks wherever they exist: `LightTheme`, the LightOS font and `LightTextVariant`s,
-  `LightTopBar`, `LightBottomBar`, `LightBarButton`, `LightScrollView`, `LightTextInputEditor`,
+  `LightTopBar`, `LightBottomBar`, `LightBarButton`, `LightScrollView`, `editText` (the system keyboard),
   `LightEmbeddedLp3Keyboard`, `LightIcons`, `lightClickable`. Custom drawing only where the SDK has nothing for the job:
   the channel strips (fader, pan, meter), the ruler, the lane, a few icons (the drum, the jack, the in and out brackets, and
   Drums' metronome, step grid and count-in), the choice underline, and Drums' musical parts (step dots, pads, keypad).
@@ -57,8 +57,8 @@ lowercase, as in Drums.
 [tool]
 id = "com.stephenmorris.recorder"   # permanent once registered
 label = "Recorder"
-versionCode = 1
-versionName = "1.0.0"
+versionCode = 2
+versionName = "1.0.1"
 permissions = ["android.permission.RECORD_AUDIO"]
 capabilities = ["tool-manager-provider"]
 serverPackage = "com.lightos"
@@ -311,20 +311,25 @@ Drums' screens** (Drums §§8–14), with these differences:
 
 ## 11. Rename
 
-As Drums §11, for songs and patterns: tapping the name in the top bar (Song, Pattern, Pads) opens
-`LightTextInputEditor`, titled "Rename", single line, with the current name and the cursor at the end. **DONE** saves the
-trimmed name (an empty name keeps the old one). **Back cancels.** Playback and takes carry on. Tracks can't be renamed.
+As Drums §11, for songs and patterns: tapping the name in the top bar (Song, Pattern, Pads) calls
+the SDK's `editText`: LightOS's system keyboard, or the SDK's embedded `LightTextInputEditor` where LightOS has none.
+Titled "Rename", single line, with the current name and the cursor at the end. **DONE** saves the trimmed name (an empty
+name keeps the old one). **Back cancels.** On the embedded editor, playback and takes carry on; the system keyboard is
+another app, so opening it pauses the tool, which stops them (§4.4). Tracks can't be renamed.
 
 ## 12. Notes
 
 - **Notes screen:** `LightTopBar` with `BACK` and "Notes", and no right icon. The song's notes as plain text
   (`Paragraph`) in a `LightScrollView`. **Tapping the text opens the editor.** With no notes, it reads "tap to write
   notes", which opens the editor the same way.
-- **Notes editor:** a close copy of `LightTextInputEditor`'s layout (its top bar with `BACK` and "Notes", the text, and
+- **System keyboard:** where LightOS has one, tapping the text opens it instead of the editor below: titled "Notes",
+  multi-line (the text scrolls, and return starts a new line), with `BACK` at the top left and **DONE** under the
+  keyboard. **Both save.** This differs from `editText`, whose back cancels, so a note isn't lost by backing out. Only
+  the system's own back gesture, if the keyboard treats it as a cancel, leaves the notes as they were.
+- **Notes editor** (without the system keyboard): a close copy of `LightTextInputEditor`'s layout (its top bar with `BACK` and "Notes", the text, and
   `LightEmbeddedLp3Keyboard`), multi-line, with **only the text area scrolling**, so the cursor is always in view. The
   SDK's editor clips long text, which is why this is a copy. It opens with the cursor at the end.
-  - **No DONE:** the keyboard's bottom bar is empty.
-  - **Back saves** the notes, with trailing whitespace trimmed, and returns to the Notes screen.
+  - **DONE** in the keyboard's bottom bar and **back** both save the notes, with trailing whitespace trimmed, and returns to the Notes screen.
   - The keyboard's haptics follow the system setting.
 
 ## 13. Export

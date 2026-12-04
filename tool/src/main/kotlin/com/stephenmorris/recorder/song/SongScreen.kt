@@ -13,7 +13,7 @@ import androidx.compose.ui.unit.dp
 import com.stephenmorris.recorder.platform.Recorder
 import com.stephenmorris.recorder.platform.RecorderViewModel
 import com.stephenmorris.recorder.track.TrackScreen
-import com.stephenmorris.recorder.ui.RenameScreen
+import com.stephenmorris.recorder.ui.renameText
 import com.stephenmorris.recorder.ui.SCREEN_MARGIN
 import com.stephenmorris.recorder.ui.ScreenFrame
 import com.stephenmorris.recorder.ui.backButton
@@ -66,7 +66,7 @@ class SongScreen(sealedActivity: SealedLightActivity) : LightScreen<Unit, SongVi
         LightTopBar(
             leftButton = backButton { goBack() },
             center = LightTopBarCenter.Text(song.name) {
-                navigateTo({ RenameScreen(it, song.name) }) { typed -> typed?.let(ready.editing::rename) }
+                renameText(song.name) { ready.editing.rename(it) }
             },
             rightButton = LightBarButton.LightIcon(
                 LightIcons.ELLIPSES,
